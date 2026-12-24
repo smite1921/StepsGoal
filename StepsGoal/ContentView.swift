@@ -8,7 +8,6 @@ struct ContentView: View {
     @State private var selectedChartDay: Date?
     @State private var selectedHourlyPoint: Date?
     @State private var needsForegroundSync = false
-    @State private var movingForward = true
 
     private let pageBackground = Color(red: 0.96, green: 0.96, blue: 0.98)
     private let cardBackground = Color.white
@@ -43,15 +42,12 @@ struct ContentView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     header
                     monthPage
+                        .id(selectedMonth)
+                        .transition(.opacity)
+                        .animation(.easeInOut(duration: 0.2), value: selectedMonth)
                 }
                 .padding(.horizontal, 20)
                 .padding(.vertical, 16)
-            }
-            .refreshable {
-                await healthStore.load(month: selectedMonth)
-                // Keep the refresh indicator visible long enough to communicate
-                // that the data was refreshed, even when HealthKit responds quickly.
-                try? await Task.sleep(for: .seconds(1))
             }
             .simultaneousGesture(
                 DragGesture(minimumDistance: 50)
@@ -65,6 +61,12 @@ struct ContentView: View {
                         changeMonth(by: horizontalDistance < 0 ? 1 : -1)
                     }
             )
+            .refreshable {
+                await healthStore.load(month: selectedMonth)
+                // Keep the refresh indicator visible long enough to communicate
+                // that the data was refreshed, even when HealthKit responds quickly.
+                try? await Task.sleep(for: .seconds(1))
+            }
             .background(pageBackground.ignoresSafeArea())
             .toolbar(.hidden, for: .navigationBar)
             .environment(\.colorScheme, .light)
@@ -113,13 +115,6 @@ struct ContentView: View {
                     .padding(.top, 2)
             }
         }
-        .id(selectedMonth)
-        .transition(
-            .asymmetric(
-                insertion: .move(edge: movingForward ? .trailing : .leading),
-                removal: .move(edge: movingForward ? .leading : .trailing)
-            )
-        )
     }
 
     private var header: some View {
@@ -181,9 +176,11 @@ struct ContentView: View {
     }
 
     private func todayCard(summary: MonthSummary) -> some View {
+        let dailyGoal = summary.targetAverage
         let balancedPace = summary.balancedPaceFromToday ?? summary.targetAverage
-        let progress = balancedPace > 0 ? min(Double(summary.todaySteps) / Double(balancedPace), 1) : 0
-        let remaining = summary.stepsNeededToday ?? max(balancedPace - summary.todaySteps, 0)
+        let goalProgress = dailyGoal > 0 ? min(Double(summary.todaySteps) / Double(dailyGoal), 1) : 0
+        let goalRemaining = max(dailyGoal - summary.todaySteps, 0)
+        let monthlyPaceRemaining = summary.stepsNeededToday ?? max(balancedPace - summary.todaySteps, 0)
 
         return VStack(alignment: .leading, spacing: 15) {
             HStack {
@@ -204,7 +201,7 @@ struct ContentView: View {
             }
 
             HStack(alignment: .firstTextBaseline, spacing: 7) {
-                Text(remaining.formatted())
+                Text(goalRemaining.formatted())
                     .font(.system(size: 43, weight: .bold, design: .rounded))
                     .foregroundStyle(.black)
                 Text("remaining")
@@ -212,33 +209,42 @@ struct ContentView: View {
                     .foregroundStyle(.secondary)
             }
 
-            Text("to reach your balanced daily pace")
+            Text("to reach today’s \(dailyGoal.formatted()) goal")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
 
-            ProgressView(value: progress)
-                .tint(progress >= 1 ? accentGreen : Color.blue)
+            ProgressView(value: goalProgress)
+                .tint(goalProgress >= 1 ? accentGreen : Color.blue)
                 .scaleEffect(x: 1, y: 1.7, anchor: .center)
                 .padding(.vertical, 3)
 
             HStack {
                 Text("\(summary.todaySteps.formatted()) walked")
                 Spacer()
-                Text("\(balancedPace.formatted()) pace")
+                Text("\(dailyGoal.formatted()) goal")
             }
             .font(.caption)
             .foregroundStyle(.secondary)
 
             Divider()
 
-            HStack(spacing: 9) {
-                Image(systemName: summary.stepsNeededToday == 0 ? "checkmark.circle.fill" : "heart.circle.fill")
-                    .font(.title3)
-                    .foregroundStyle(summary.stepsNeededToday == 0 ? accentGreen : .blue)
+            HStack {
+                Text("Monthly pace")
+                    .font(.subheadline.weight(.semibold))
+                Spacer()
+                Text("\(balancedPace.formatted()) today")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
 
-                Text(summary.stepsNeededToday == 0
+            HStack(spacing: 9) {
+                Image(systemName: monthlyPaceRemaining == 0 ? "checkmark.circle.fill" : "heart.circle.fill")
+                    .font(.title3)
+                    .foregroundStyle(monthlyPaceRemaining == 0 ? accentGreen : .blue)
+
+                Text(monthlyPaceRemaining == 0
                      ? "On pace. Keep moving when it feels good."
-                     : "\(remaining.formatted()) more steps today keeps the month on pace.")
+                     : "\(monthlyPaceRemaining.formatted()) more steps today keeps the month on pace.")
                     .font(.subheadline)
                     .foregroundStyle(.primary)
             }
@@ -599,12 +605,10 @@ struct ContentView: View {
     private func changeMonth(by value: Int) {
         guard !(value > 0 && isCurrentMonth) else { return }
         guard let month = Calendar.current.date(byAdding: .month, value: value, to: selectedMonth) else { return }
-        movingForward = value > 0
-        withAnimation(.easeInOut(duration: 0.28)) {
-            selectedMonth = month
-        }
+        selectedMonth = month
         Task { await healthStore.load(month: month) }
     }
+
 }
 
 private struct RingProgress: View {
