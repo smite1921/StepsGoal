@@ -17,6 +17,36 @@ struct ContentView: View {
         Calendar.current.isDate(selectedMonth, equalTo: Date(), toGranularity: .month)
     }
 
+    private var authorizedEmptySummary: MonthSummary? {
+        guard healthStore.isAuthorized,
+              let monthInterval = Calendar.current.dateInterval(of: .month, for: selectedMonth),
+              let daysInMonth = Calendar.current.range(of: .day, in: .month, for: selectedMonth)?.count else {
+            return nil
+        }
+
+        let calendar = Calendar.current
+        let now = Date()
+        let isSelectedCurrentMonth = calendar.isDate(selectedMonth, equalTo: now, toGranularity: .month)
+        let daysRemaining: Int
+
+        if isSelectedCurrentMonth {
+            daysRemaining = max(daysInMonth - calendar.component(.day, from: now), 0)
+        } else {
+            daysRemaining = now < monthInterval.start ? daysInMonth : 0
+        }
+
+        return MonthSummary(
+            month: selectedMonth,
+            totalSteps: 0,
+            daysInMonth: daysInMonth,
+            daysCounted: isSelectedCurrentMonth ? max(daysInMonth - daysRemaining, 1) : daysInMonth,
+            daysRemaining: daysRemaining,
+            todaySteps: 0,
+            isCurrentMonth: isSelectedCurrentMonth,
+            targetAverage: 10_000
+        )
+    }
+
     private var recentWeekDays: [DailyStep] {
         let calendar = Calendar.current
         guard let weekStart = calendar.dateInterval(of: .weekOfYear, for: Date())?.start else {
@@ -88,7 +118,7 @@ struct ContentView: View {
         VStack(alignment: .leading, spacing: 16) {
             monthNavigator
 
-            if let summary = healthStore.summary {
+            if let summary = healthStore.summary ?? authorizedEmptySummary {
                 if summary.isCurrentMonth {
                     todayCard(summary: summary)
                     weeklyActivityCard(summary: summary)
