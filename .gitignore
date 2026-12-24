@@ -1,0 +1,14 @@
+.DS_Store
+
+# Xcode user and build data
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate
+
+# Swift package manager
+.build/
+.swiftpm/
+
+# macOS metadata
+*.moved-aside

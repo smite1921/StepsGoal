@@ -1,0 +1,287 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 71;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000010000000000000001 /* StepsGoalApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000001 /* StepsGoalApp.swift */; };
+		A10000010000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000002 /* ContentView.swift */; };
+		A10000010000000000000003 /* HealthStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000003 /* HealthStore.swift */; };
+		A10000010000000000000004 /* MonthSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000004 /* MonthSummary.swift */; };
+		A10000010000000000000005 /* HealthKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A20000010000000000000007 /* HealthKit.framework */; };
+		A10000010000000000000010 /* AppIcon-60@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000010 /* AppIcon-60@2x.png */; };
+		A10000010000000000000011 /* AppIcon-60@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000011 /* AppIcon-60@3x.png */; };
+		A10000010000000000000012 /* AppIcon-76@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000012 /* AppIcon-76@2x.png */; };
+		A10000010000000000000013 /* AppIcon-83.5@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000013 /* AppIcon-83.5@2x.png */; };
+		A10000010000000000000014 /* AppIcon-1024.png in Resources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000014 /* AppIcon-1024.png */; };
+		A10000010000000000000015 /* AppIcon-Debug-60@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000015 /* AppIcon-Debug-60@2x.png */; };
+		A10000010000000000000016 /* AppIcon-Debug-60@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000016 /* AppIcon-Debug-60@3x.png */; };
+		A10000010000000000000017 /* AppIcon-Debug-76@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000017 /* AppIcon-Debug-76@2x.png */; };
+		A10000010000000000000018 /* AppIcon-Debug-83.5@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000018 /* AppIcon-Debug-83.5@2x.png */; };
+		A10000010000000000000019 /* AppIcon-Debug-1024.png in Resources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000019 /* AppIcon-Debug-1024.png */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A20000010000000000000001 /* StepsGoalApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StepsGoalApp.swift; sourceTree = "<group>"; };
+		A20000010000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A20000010000000000000003 /* HealthStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthStore.swift; sourceTree = "<group>"; };
+		A20000010000000000000004 /* MonthSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthSummary.swift; sourceTree = "<group>"; };
+		A20000010000000000000005 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A20000010000000000000006 /* StepsGoal.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = StepsGoal.entitlements; sourceTree = "<group>"; };
+		A20000010000000000000007 /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
+		A20000010000000000000008 /* StepsGoal.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StepsGoal.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000010000000000000010 /* AppIcon-60@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-60@2x.png"; sourceTree = "<group>"; };
+		A20000010000000000000011 /* AppIcon-60@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-60@3x.png"; sourceTree = "<group>"; };
+		A20000010000000000000012 /* AppIcon-76@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-76@2x.png"; sourceTree = "<group>"; };
+		A20000010000000000000013 /* AppIcon-83.5@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-83.5@2x.png"; sourceTree = "<group>"; };
+		A20000010000000000000014 /* AppIcon-1024.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-1024.png"; sourceTree = "<group>"; };
+		A20000010000000000000015 /* AppIcon-Debug-60@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-Debug-60@2x.png"; sourceTree = "<group>"; };
+		A20000010000000000000016 /* AppIcon-Debug-60@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-Debug-60@3x.png"; sourceTree = "<group>"; };
+		A20000010000000000000017 /* AppIcon-Debug-76@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-Debug-76@2x.png"; sourceTree = "<group>"; };
+		A20000010000000000000018 /* AppIcon-Debug-83.5@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-Debug-83.5@2x.png"; sourceTree = "<group>"; };
+		A20000010000000000000019 /* AppIcon-Debug-1024.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon-Debug-1024.png"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A30000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000010000000000000005 /* HealthKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A40000010000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				A40000010000000000000002 /* StepsGoal */,
+				A40000010000000000000003 /* Products */,
+				A20000010000000000000007 /* HealthKit.framework */,
+			);
+			sourceTree = "<group>";
+		};
+		A40000010000000000000002 /* StepsGoal */ = {
+			isa = PBXGroup;
+			children = (
+				A20000010000000000000001 /* StepsGoalApp.swift */,
+				A20000010000000000000002 /* ContentView.swift */,
+				A20000010000000000000003 /* HealthStore.swift */,
+				A20000010000000000000004 /* MonthSummary.swift */,
+				A20000010000000000000005 /* Info.plist */,
+				A20000010000000000000006 /* StepsGoal.entitlements */,
+				A20000010000000000000010 /* AppIcon-60@2x.png */,
+				A20000010000000000000011 /* AppIcon-60@3x.png */,
+				A20000010000000000000012 /* AppIcon-76@2x.png */,
+				A20000010000000000000013 /* AppIcon-83.5@2x.png */,
+				A20000010000000000000014 /* AppIcon-1024.png */,
+				A20000010000000000000015 /* AppIcon-Debug-60@2x.png */,
+				A20000010000000000000016 /* AppIcon-Debug-60@3x.png */,
+				A20000010000000000000017 /* AppIcon-Debug-76@2x.png */,
+				A20000010000000000000018 /* AppIcon-Debug-83.5@2x.png */,
+				A20000010000000000000019 /* AppIcon-Debug-1024.png */,
+			);
+			path = StepsGoal;
+			sourceTree = "<group>";
+		};
+		A40000010000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A20000010000000000000008 /* StepsGoal.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A50000010000000000000001 /* StepsGoal */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A60000010000000000000002 /* Build configuration list for PBXNativeTarget "StepsGoal" */;
+			buildPhases = (
+				A30000010000000000000002 /* Sources */,
+				A30000010000000000000001 /* Frameworks */,
+				A30000010000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = StepsGoal;
+			productName = StepsGoal;
+			productReference = A20000010000000000000008 /* StepsGoal.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A50000010000000000000002 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2640;
+				TargetAttributes = {
+					A50000010000000000000001 = {
+						CreatedOnToolsVersion = 26.4;
+					};
+				};
+			};
+			buildConfigurationList = A60000010000000000000001 /* Build configuration list for PBXProject "StepsGoal" */;
+			compatibilityVersion = "Xcode 16.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A40000010000000000000001;
+			productRefGroup = A40000010000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A50000010000000000000001 /* StepsGoal */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A30000010000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000010000000000000010 /* AppIcon-60@2x.png in Resources */,
+				A10000010000000000000011 /* AppIcon-60@3x.png in Resources */,
+				A10000010000000000000012 /* AppIcon-76@2x.png in Resources */,
+				A10000010000000000000013 /* AppIcon-83.5@2x.png in Resources */,
+				A10000010000000000000014 /* AppIcon-1024.png in Resources */,
+				A10000010000000000000015 /* AppIcon-Debug-60@2x.png in Resources */,
+				A10000010000000000000016 /* AppIcon-Debug-60@3x.png in Resources */,
+				A10000010000000000000017 /* AppIcon-Debug-76@2x.png in Resources */,
+				A10000010000000000000018 /* AppIcon-Debug-83.5@2x.png in Resources */,
+				A10000010000000000000019 /* AppIcon-Debug-1024.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A30000010000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000010000000000000001 /* StepsGoalApp.swift in Sources */,
+				A10000010000000000000002 /* ContentView.swift in Sources */,
+				A10000010000000000000003 /* HealthStore.swift in Sources */,
+				A10000010000000000000004 /* MonthSummary.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A70000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				APP_ICON_60_NAME = "AppIcon-Debug-60";
+				APP_ICON_76_NAME = "AppIcon-Debug-76";
+				APP_ICON_83_NAME = "AppIcon-Debug-83.5";
+				APP_ICON_1024_NAME = "AppIcon-Debug-1024";
+				INFOPLIST_FILE = StepsGoal/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.smit.StepsGoal;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A70000010000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				APP_ICON_60_NAME = "AppIcon-60";
+				APP_ICON_76_NAME = "AppIcon-76";
+				APP_ICON_83_NAME = "AppIcon-83.5";
+				APP_ICON_1024_NAME = "AppIcon-1024";
+				INFOPLIST_FILE = StepsGoal/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.smit.StepsGoal;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A70000010000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = StepsGoal/StepsGoal.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = G8AAMFD387;
+			};
+			name = Debug;
+		};
+		A70000010000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = StepsGoal/StepsGoal.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = G8AAMFD387;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A60000010000000000000001 /* Build configuration list for PBXProject "StepsGoal" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A70000010000000000000001 /* Debug */,
+				A70000010000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A60000010000000000000002 /* Build configuration list for PBXNativeTarget "StepsGoal" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A70000010000000000000003 /* Debug */,
+				A70000010000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A50000010000000000000002 /* Project object */;
+}
