@@ -156,7 +156,7 @@ struct ContentView: View {
                     .tracking(1.2)
                     .foregroundStyle(.secondary)
 
-                Text("PaceStep")
+                Text("Steppa")
                     .font(.system(size: 34, weight: .bold, design: .rounded))
                     .foregroundStyle(.black)
             }

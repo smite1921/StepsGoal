@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>Steps Goal</string>
+	<string>Steppa</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIcons</key>
@@ -38,7 +38,7 @@
 	<key>CFBundleIdentifier</key>
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleName</key>
-	<string>StepsGoal</string>
+	<string>Steppa</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -48,9 +48,9 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSHealthShareUsageDescription</key>
-	<string>Steps Goal reads your step count to calculate your monthly average and the pace needed to reach 10,000 steps per day.</string>
+	<string>Steppa reads your step count to calculate your monthly average and the pace needed to reach 10,000 steps per day.</string>
 	<key>NSMotionUsageDescription</key>
-	<string>Steps Goal uses motion data to update today’s walking progress while you are using the app.</string>
+	<string>Steppa uses motion data to update today’s walking progress while you are using the app.</string>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>
