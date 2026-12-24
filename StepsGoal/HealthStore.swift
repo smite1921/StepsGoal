@@ -67,16 +67,7 @@ final class HealthStore: ObservableObject {
         let endDate = min(monthInterval.end, now)
 
         guard endDate > monthInterval.start else {
-            summary = MonthSummary(
-                month: month,
-                totalSteps: 0,
-                daysInMonth: calendar.range(of: .day, in: .month, for: month)?.count ?? 0,
-                daysCounted: 0,
-                daysRemaining: calendar.range(of: .day, in: .month, for: month)?.count ?? 0,
-                todaySteps: 0,
-                isCurrentMonth: false,
-                targetAverage: targetAverage
-            )
+            summary = emptySummary(for: month, now: now)
             dailySteps = []
             hourlySteps = []
             return
@@ -92,7 +83,7 @@ final class HealthStore: ObservableObject {
             var stepsByDay = try await dailyStepCounts(for: stepType, from: monthInterval.start, to: endDate)
             var total = try await totalSteps(for: stepType, from: monthInterval.start, to: endDate)
 
-            if isCurrentMonth {
+            if isCurrentMonth, endDate > calendar.startOfDay(for: now) {
                 let startOfToday = calendar.startOfDay(for: now)
                 hourlySteps = try await hourlyStepCounts(for: stepType, from: startOfToday, to: endDate)
                 alignCurrentHourPoint(to: now)
@@ -130,8 +121,36 @@ final class HealthStore: ObservableObject {
                 targetAverage: targetAverage
             )
         } catch {
-            errorMessage = "Could not read your step data. Please try again."
+            if isAuthorized, let zeroSummary = emptySummary(for: month, now: now) {
+                summary = zeroSummary
+                dailySteps = []
+                hourlySteps = []
+                errorMessage = nil
+            } else {
+                errorMessage = "Could not read your step data. Please try again."
+            }
         }
+    }
+
+    private func emptySummary(for month: Date, now: Date) -> MonthSummary? {
+        guard let monthInterval = calendar.dateInterval(of: .month, for: month),
+              let daysInMonth = calendar.range(of: .day, in: .month, for: month)?.count else {
+            return nil
+        }
+
+        let isCurrentMonth = calendar.isDate(month, equalTo: now, toGranularity: .month)
+        let daysRemaining = remainingDays(in: monthInterval, now: now)
+
+        return MonthSummary(
+            month: month,
+            totalSteps: 0,
+            daysInMonth: daysInMonth,
+            daysCounted: isCurrentMonth ? max(daysInMonth - daysRemaining, 1) : daysInMonth,
+            daysRemaining: daysRemaining,
+            todaySteps: 0,
+            isCurrentMonth: isCurrentMonth,
+            targetAverage: targetAverage
+        )
     }
 
     private func startLivePedometerUpdates() {
